@@ -73,6 +73,15 @@ var parseCode = function(str) {
   return str;
 }
 
+var parseBlockQuote = function(str) {
+  var quoteRegExp = /:\x22(.*?)\x22:/;
+  var stra = [];
+  while ((stra = quoteRegExp.exec(str)) !== null) {
+    str = str.replace(stra[0], '<blockquote>' + stra[1] + '</blockquote>');
+  }
+  return str;
+}
+
 var markdown = {
   parse: function (str, strict) {
     'use strict';
@@ -85,6 +94,7 @@ var markdown = {
     str = parseHorizontaleLine(str);
     str = parseLink(str);
     str = parseCode(str);
+    str = parseBlockQuote(str);
     return str;
   }
 };
