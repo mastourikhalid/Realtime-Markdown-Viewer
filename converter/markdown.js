@@ -64,6 +64,15 @@ var parseStrong = function(str) {
  }
 
 
+var parseCode = function(str) {
+  var codeRegExp = /\x60{1}(\w+)\x60{1}/;
+  var stra = [];
+  while ((stra = codeRegExp.exec(str)) !== null) {
+    str = str.replace(stra[0], '<pre>' + stra[1] + '</pre>');
+  }
+  return str;
+}
+
 var markdown = {
   parse: function (str, strict) {
     'use strict';
@@ -75,6 +84,7 @@ var markdown = {
     str = parseStrong(str);
     str = parseHorizontaleLine(str);
     str = parseLink(str);
+    str = parseCode(str);
     return str;
   }
 };
