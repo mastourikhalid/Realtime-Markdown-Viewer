@@ -46,10 +46,14 @@ var parseStrong = function(str) {
  }
 
  var parseLink = function(str) {
-  var linkRegExp = /\[([^\[]+)\]\(([^\)]+)\)/;
+  var linkRegExp = /(!?)\[([^\[]*)\]\(([^\)]+)\)/;
   var stra = [];
   while ((stra = linkRegExp.exec(str)) !== null) {
-    str = str.replace(stra[0], '<a ' + 'href="' + stra[2] + '">' + stra[1] + '</a>');
+    if (stra[1] === '!') {
+      str = str.replace(stra[0], '<img src="' + stra[3] + '">');
+    } else {
+      str = str.replace(stra[0], '<a ' + 'href="' + stra[3] + '">' + stra[2] + '</a>');
+    }
   }
   return str;
  }
