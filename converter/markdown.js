@@ -64,7 +64,7 @@ var parseStrong = function(str) {
  }
 
 
-var parseCode = function(str) {
+var parseCodeBlock = function(str) {
   var codeRegExp = /\x60{1}(\w+)\x60{1}/;
   var stra = [];
   while ((stra = codeRegExp.exec(str)) !== null) {
@@ -102,7 +102,7 @@ var markdown = {
     str = parseStrong(str);
     str = parseHorizontaleLine(str);
     str = parseLink(str);
-    str = parseCode(str);
+    str = parseCodeBlock(str);
     str = parseBlockQuote(str);
     str = parseDel(str);
     return str;
